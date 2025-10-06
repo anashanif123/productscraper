@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Smart Menu Scraper",
+  "version": "1.0",
+  "description": "Auto-detect restaurant menus on dynamic sites and export JSON",
+  "permissions": ["activeTab","scripting","storage","downloads"],
+  "action": {"default_popup": "popup.html"},
+  "background": {"service_worker": "background.js"},
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
